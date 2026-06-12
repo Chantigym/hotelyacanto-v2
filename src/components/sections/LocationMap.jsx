@@ -5,15 +5,15 @@ import { Mail, MapPin, Navigation, Phone } from 'lucide-react'
 import Container from '../ui/Container'
 import SectionHeading from '../ui/SectionHeading'
 import ScrollReveal from '../ui/ScrollReveal'
+import Button from '../ui/Button'
 import { hotelInfo } from '../../data/hotelInfo'
 
-const markerIcon = L.icon({
-  iconUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png',
-  shadowUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png',
-  iconSize: [25, 41],
-  iconAnchor: [12, 41],
-  popupAnchor: [1, -34],
-  shadowSize: [41, 41],
+const markerIcon = L.divIcon({
+  className: 'map-marker-wrapper',
+  html: '<div class="map-marker"><span class="map-marker-ring"></span><span class="map-marker-pin"></span></div>',
+  iconSize: [40, 40],
+  iconAnchor: [20, 20],
+  popupAnchor: [0, -24],
 })
 
 function LocationMap() {
@@ -31,38 +31,40 @@ function LocationMap() {
           />
           <ul className="flex flex-col gap-4 text-sm text-ink-700">
             <li className="flex items-start gap-3">
-              <MapPin size={20} className="mt-0.5 shrink-0 text-brass-500" />
+              <MapPin size={20} strokeWidth={1.5} className="mt-0.5 shrink-0 text-brass-500" />
               {hotelInfo.address}
             </li>
             <li className="flex items-center gap-3">
-              <Phone size={20} className="shrink-0 text-brass-500" />
-              <a href={`tel:${hotelInfo.phoneHref}`} className="hover:text-ember-500">
+              <Phone size={20} strokeWidth={1.5} className="shrink-0 text-brass-500" />
+              <a href={`tel:${hotelInfo.phoneHref}`} className="transition-colors duration-300 hover:text-ember-500">
                 {hotelInfo.phone}
               </a>
             </li>
             <li className="flex items-center gap-3">
-              <Mail size={20} className="shrink-0 text-brass-500" />
-              <a href={`mailto:${hotelInfo.email}`} className="hover:text-ember-500">
+              <Mail size={20} strokeWidth={1.5} className="shrink-0 text-brass-500" />
+              <a href={`mailto:${hotelInfo.email}`} className="transition-colors duration-300 hover:text-ember-500">
                 {hotelInfo.email}
               </a>
             </li>
           </ul>
-          <a
-            href={mapsUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex w-fit items-center gap-2 border border-pine-700 px-7 py-3.5 text-sm font-semibold uppercase tracking-[0.2em] text-pine-800 transition-colors duration-300 hover:bg-pine-700 hover:text-stone-50"
-          >
-            <Navigation size={16} /> Cómo llegar
-          </a>
+          <Button as="a" href={mapsUrl} target="_blank" rel="noreferrer" variant="secondary" className="w-fit">
+            <Navigation size={16} strokeWidth={1.5} /> Cómo llegar
+          </Button>
         </div>
 
         <ScrollReveal>
-          <div className="h-[420px] w-full border border-pine-200 md:h-[480px]">
-            <MapContainer center={[lat, lng]} zoom={13} scrollWheelZoom={false} className="h-full w-full">
+          <div className="relative h-[420px] w-full border border-pine-200 md:h-[480px]">
+            <span className="pointer-events-none absolute -left-3 -top-3 z-10 hidden h-8 w-8 border-l border-t border-brass-400 md:block" />
+            <span className="pointer-events-none absolute -bottom-3 -right-3 z-10 hidden h-8 w-8 border-b border-r border-brass-400 md:block" />
+            <MapContainer
+              center={[lat, lng]}
+              zoom={15}
+              scrollWheelZoom={false}
+              className="h-full w-full grayscale-[20%] contrast-[1.05]"
+            >
               <TileLayer
-                attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-                url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+                attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
+                url="https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png"
               />
               <Marker position={[lat, lng]} icon={markerIcon}>
                 <Popup>{hotelInfo.name}</Popup>

@@ -20,6 +20,13 @@ function Navbar() {
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
+  useEffect(() => {
+    document.body.style.overflow = isMenuOpen ? 'hidden' : ''
+    return () => {
+      document.body.style.overflow = ''
+    }
+  }, [isMenuOpen])
+
   const solid = isScrolled || isMenuOpen
 
   return (
@@ -29,12 +36,16 @@ function Navbar() {
       }`}
     >
       <Container className="flex items-center justify-between py-4">
-        <a href="#hero" className="flex flex-col leading-none">
-          <span className={`font-display text-xl tracking-wide ${solid ? 'text-pine-800' : 'text-stone-50'}`}>
+        <a href="#hero" className="group flex flex-col leading-none">
+          <span
+            className={`font-display text-xl tracking-wide transition-colors duration-300 group-hover:text-ember-500 ${
+              solid ? 'text-pine-800' : 'text-stone-50'
+            }`}
+          >
             {hotelInfo.name}
           </span>
           <span
-            className={`mt-1 text-[0.65rem] uppercase tracking-[0.3em] ${
+            className={`mt-1 text-[0.65rem] uppercase tracking-[0.3em] transition-colors duration-300 ${
               solid ? 'text-ink-500' : 'text-stone-200'
             }`}
           >
@@ -50,7 +61,7 @@ function Navbar() {
               <a
                 key={item.href}
                 href={item.href}
-                className={`text-sm font-medium uppercase tracking-[0.15em] transition-colors ${
+                className={`group relative pb-1 text-sm font-medium uppercase tracking-[0.15em] transition-colors duration-300 ${
                   active
                     ? 'text-brass-500'
                     : solid
@@ -59,6 +70,12 @@ function Navbar() {
                 }`}
               >
                 {item.label}
+                <span
+                  className={`absolute -bottom-0.5 left-0 h-px w-full origin-left bg-brass-500 transition-transform duration-300 ease-out ${
+                    active ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
+                  }`}
+                  aria-hidden="true"
+                />
               </a>
             )
           })}
@@ -72,23 +89,36 @@ function Navbar() {
 
         <button
           type="button"
-          className={`lg:hidden ${solid ? 'text-ink-900' : 'text-stone-50'}`}
+          className={`relative z-10 lg:hidden ${solid ? 'text-ink-900' : 'text-stone-50'}`}
           onClick={() => setIsMenuOpen((prev) => !prev)}
           aria-label={isMenuOpen ? 'Cerrar menú' : 'Abrir menú'}
+          aria-expanded={isMenuOpen}
         >
-          {isMenuOpen ? <X size={28} /> : <Menu size={28} />}
+          <span className="relative block h-7 w-7">
+            <Menu
+              size={28}
+              strokeWidth={1.5}
+              className={`absolute inset-0 transition-all duration-300 ${isMenuOpen ? 'rotate-90 opacity-0' : 'rotate-0 opacity-100'}`}
+            />
+            <X
+              size={28}
+              strokeWidth={1.5}
+              className={`absolute inset-0 transition-all duration-300 ${isMenuOpen ? 'rotate-0 opacity-100' : '-rotate-90 opacity-0'}`}
+            />
+          </span>
         </button>
       </Container>
 
       {isMenuOpen && (
         <div className="border-t border-stone-200 bg-stone-50 lg:hidden">
           <Container className="flex flex-col gap-4 py-6">
-            {navigation.map((item) => (
+            {navigation.map((item, index) => (
               <a
                 key={item.href}
                 href={item.href}
                 onClick={() => setIsMenuOpen(false)}
-                className="font-display text-2xl text-ink-900"
+                className="animate-fade-up font-display text-2xl text-ink-900 opacity-0 transition-colors duration-300 hover:text-ember-500"
+                style={{ animationDelay: `${index * 60}ms` }}
               >
                 {item.label}
               </a>
@@ -98,7 +128,8 @@ function Navbar() {
               href="#reservas"
               variant="primary"
               onClick={() => setIsMenuOpen(false)}
-              className="mt-2 w-full"
+              className="mt-2 w-full animate-fade-up opacity-0"
+              style={{ animationDelay: `${navigation.length * 60}ms` }}
             >
               Reservar
             </Button>

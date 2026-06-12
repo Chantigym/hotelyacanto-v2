@@ -30,8 +30,15 @@ function Experiences() {
             const Icon = ICONS[experience.icon]
             return (
               <ScrollReveal key={experience.id} delay={index * 60}>
-                <div className="flex h-full flex-col gap-4 bg-pine-900 p-8">
-                  {Icon && <Icon className="text-brass-400" size={28} strokeWidth={1.5} />}
+                <div className="group relative flex h-full flex-col gap-4 overflow-hidden bg-pine-900 p-8 transition-colors duration-500 hover:bg-pine-800">
+                  <span className="absolute left-0 top-0 h-0.5 w-0 bg-brass-400 transition-all duration-500 ease-out group-hover:w-full" />
+                  {Icon && (
+                    <Icon
+                      className="text-brass-400 transition-transform duration-500 ease-out group-hover:-translate-y-1 group-hover:scale-110"
+                      size={28}
+                      strokeWidth={1.5}
+                    />
+                  )}
                   <h3 className="font-display text-lg text-stone-50">{experience.title}</h3>
                   <p className="text-sm leading-relaxed text-stone-300">{experience.description}</p>
                 </div>

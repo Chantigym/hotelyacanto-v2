@@ -25,11 +25,12 @@ function ReservationsTable({ reservations, onUpdateStatus, onSelect }) {
             key={item.value}
             type="button"
             onClick={() => setFilter(item.value)}
-            className={`px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] transition-colors ${
+            className={`border px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] transition-all duration-300 ${
               filter === item.value
-                ? 'bg-pine-800 text-stone-50'
-                : 'border border-pine-200 text-ink-700 hover:border-pine-400'
+                ? 'border-pine-800 bg-pine-800 text-stone-50'
+                : 'border-pine-200 text-ink-700 hover:border-brass-400 hover:text-pine-800'
             }`}
+            data-cursor-hover
           >
             {item.label}
           </button>
@@ -56,7 +57,10 @@ function ReservationsTable({ reservations, onUpdateStatus, onSelect }) {
             </thead>
             <tbody>
               {filtered.map((reservation) => (
-                <tr key={reservation.id} className="border-b border-pine-100 last:border-0 hover:bg-stone-100">
+                <tr
+                  key={reservation.id}
+                  className="border-b border-pine-100 transition-colors duration-200 last:border-0 hover:bg-stone-100"
+                >
                   <td className="px-4 py-3 font-medium text-ink-900">{reservation.guest.fullName}</td>
                   <td className="px-4 py-3 text-ink-700">
                     {formatDate(reservation.checkIn)} → {formatDate(reservation.checkOut)}
@@ -72,7 +76,8 @@ function ReservationsTable({ reservations, onUpdateStatus, onSelect }) {
                       <button
                         type="button"
                         onClick={() => onSelect(reservation)}
-                        className="text-xs font-semibold uppercase tracking-wider text-pine-700 hover:text-ember-500"
+                        className="text-xs font-semibold uppercase tracking-wider text-pine-700 transition-colors duration-300 hover:text-ember-500"
+                        data-cursor-hover
                       >
                         Ver
                       </button>
@@ -80,7 +85,8 @@ function ReservationsTable({ reservations, onUpdateStatus, onSelect }) {
                         <button
                           type="button"
                           onClick={() => onUpdateStatus(reservation.id, 'confirmed')}
-                          className="text-xs font-semibold uppercase tracking-wider text-pine-700 hover:text-ember-500"
+                          className="text-xs font-semibold uppercase tracking-wider text-pine-700 transition-colors duration-300 hover:text-ember-500"
+                          data-cursor-hover
                         >
                           Confirmar
                         </button>
@@ -89,7 +95,8 @@ function ReservationsTable({ reservations, onUpdateStatus, onSelect }) {
                         <button
                           type="button"
                           onClick={() => onUpdateStatus(reservation.id, 'cancelled')}
-                          className="text-xs font-semibold uppercase tracking-wider text-pine-700 hover:text-ember-500"
+                          className="text-xs font-semibold uppercase tracking-wider text-pine-700 transition-colors duration-300 hover:text-ember-500"
+                          data-cursor-hover
                         >
                           Cancelar
                         </button>

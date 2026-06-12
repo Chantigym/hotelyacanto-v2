@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { BedDouble, Calendar, CheckCircle2, Mail, MessageSquare, Phone, User, Users } from 'lucide-react'
 import { useReservations } from '../../hooks/useReservations'
 import { rooms } from '../../data/rooms'
 import { validateReservationForm } from '../../utils/validators'
@@ -18,8 +19,27 @@ const initialForm = {
 }
 
 const inputClass =
-  'w-full border-b border-pine-300 bg-transparent py-3 text-sm text-ink-900 placeholder:text-ink-300 focus:border-ember-500 focus:outline-none'
-const labelClass = 'text-xs font-semibold uppercase tracking-[0.2em] text-ink-500'
+  'w-full border-b border-pine-200 bg-transparent py-3 text-sm text-ink-900 placeholder:text-ink-300 focus:outline-none'
+const labelClass =
+  'flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-ink-500 transition-colors duration-300 group-focus-within:text-ember-500'
+const underlineClass =
+  'pointer-events-none absolute bottom-0 left-1/2 h-px w-0 -translate-x-1/2 bg-ember-500 transition-all duration-300 ease-out group-focus-within:w-full'
+
+function Field({ label, icon: Icon, error, children, className = '' }) {
+  return (
+    <div className={`group flex flex-col gap-2 ${className}`}>
+      <label className={labelClass} htmlFor={label.id}>
+        {Icon && <Icon size={14} strokeWidth={1.75} />}
+        {label.text}
+      </label>
+      <div className="relative">
+        {children}
+        <span className={underlineClass} />
+      </div>
+      {error && <span className="text-xs text-ember-600">{error}</span>}
+    </div>
+  )
+}
 
 function ReservationForm() {
   const { addNewReservation, preselectedRoomType, setPreselectedRoomType } = useReservations()
@@ -79,10 +99,7 @@ function ReservationForm() {
 
   return (
     <form onSubmit={handleSubmit} className="grid gap-8 md:grid-cols-2">
-      <div className="flex flex-col gap-2">
-        <label className={labelClass} htmlFor="checkIn">
-          Llegada
-        </label>
+      <Field label={{ id: 'checkIn', text: 'Llegada' }} icon={Calendar} error={errors.checkIn}>
         <input
           id="checkIn"
           type="date"
@@ -90,13 +107,9 @@ function ReservationForm() {
           onChange={handleChange('checkIn')}
           className={inputClass}
         />
-        {errors.checkIn && <span className="text-xs text-ember-600">{errors.checkIn}</span>}
-      </div>
+      </Field>
 
-      <div className="flex flex-col gap-2">
-        <label className={labelClass} htmlFor="checkOut">
-          Salida
-        </label>
+      <Field label={{ id: 'checkOut', text: 'Salida' }} icon={Calendar} error={errors.checkOut}>
         <input
           id="checkOut"
           type="date"
@@ -105,13 +118,9 @@ function ReservationForm() {
           onChange={handleChange('checkOut')}
           className={inputClass}
         />
-        {errors.checkOut && <span className="text-xs text-ember-600">{errors.checkOut}</span>}
-      </div>
+      </Field>
 
-      <div className="flex flex-col gap-2">
-        <label className={labelClass} htmlFor="roomType">
-          Tipo de habitación
-        </label>
+      <Field label={{ id: 'roomType', text: 'Tipo de habitación' }} icon={BedDouble} error={errors.roomType}>
         <select id="roomType" value={form.roomType} onChange={handleChange('roomType')} className={inputClass}>
           <option value="">Seleccionar...</option>
           {rooms.map((room) => (
@@ -120,13 +129,9 @@ function ReservationForm() {
             </option>
           ))}
         </select>
-        {errors.roomType && <span className="text-xs text-ember-600">{errors.roomType}</span>}
-      </div>
+      </Field>
 
-      <div className="flex flex-col gap-2">
-        <label className={labelClass} htmlFor="guests">
-          Huéspedes
-        </label>
+      <Field label={{ id: 'guests', text: 'Huéspedes' }} icon={Users} error={errors.guests}>
         <input
           id="guests"
           type="number"
@@ -136,13 +141,9 @@ function ReservationForm() {
           onChange={handleChange('guests')}
           className={inputClass}
         />
-        {errors.guests && <span className="text-xs text-ember-600">{errors.guests}</span>}
-      </div>
+      </Field>
 
-      <div className="flex flex-col gap-2">
-        <label className={labelClass} htmlFor="fullName">
-          Nombre completo
-        </label>
+      <Field label={{ id: 'fullName', text: 'Nombre completo' }} icon={User} error={errors.fullName}>
         <input
           id="fullName"
           type="text"
@@ -151,13 +152,9 @@ function ReservationForm() {
           placeholder="Tu nombre"
           className={inputClass}
         />
-        {errors.fullName && <span className="text-xs text-ember-600">{errors.fullName}</span>}
-      </div>
+      </Field>
 
-      <div className="flex flex-col gap-2">
-        <label className={labelClass} htmlFor="email">
-          Email
-        </label>
+      <Field label={{ id: 'email', text: 'Email' }} icon={Mail} error={errors.email}>
         <input
           id="email"
           type="email"
@@ -166,13 +163,9 @@ function ReservationForm() {
           placeholder="tu@email.com"
           className={inputClass}
         />
-        {errors.email && <span className="text-xs text-ember-600">{errors.email}</span>}
-      </div>
+      </Field>
 
-      <div className="flex flex-col gap-2">
-        <label className={labelClass} htmlFor="phone">
-          Teléfono
-        </label>
+      <Field label={{ id: 'phone', text: 'Teléfono' }} icon={Phone} error={errors.phone}>
         <input
           id="phone"
           type="tel"
@@ -181,13 +174,9 @@ function ReservationForm() {
           placeholder="+54 ..."
           className={inputClass}
         />
-        {errors.phone && <span className="text-xs text-ember-600">{errors.phone}</span>}
-      </div>
+      </Field>
 
-      <div className="flex flex-col gap-2 md:col-span-2">
-        <label className={labelClass} htmlFor="notes">
-          Comentarios (opcional)
-        </label>
+      <Field label={{ id: 'notes', text: 'Comentarios (opcional)' }} icon={MessageSquare} className="md:col-span-2">
         <textarea
           id="notes"
           rows={3}
@@ -196,14 +185,15 @@ function ReservationForm() {
           placeholder="Pedidos especiales, horarios de llegada, etc."
           className={`${inputClass} resize-none`}
         />
-      </div>
+      </Field>
 
       <div className="flex flex-col items-start gap-4 md:col-span-2">
-        <Button type="submit" variant="primary">
-          Enviar solicitud
+        <Button type="submit" variant="primary" disabled={sending}>
+          {sending ? 'Enviando...' : 'Enviar solicitud'}
         </Button>
         {submitted && (
-          <p className="text-sm text-pine-700">
+          <p className="flex animate-fade-up items-start gap-3 text-sm text-pine-700 opacity-0">
+            <CheckCircle2 size={20} strokeWidth={1.5} className="mt-0.5 shrink-0 text-pine-600" />
             ¡Gracias! Hemos recibido tu solicitud. Nuestro equipo te contactará a la brevedad para confirmar
             disponibilidad.
           </p>

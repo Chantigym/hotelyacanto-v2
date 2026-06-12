@@ -10,8 +10,14 @@ const STATUS_OPTIONS = [
 
 function ReservationDetailModal({ reservation, onClose, onUpdateStatus }) {
   return (
-    <div className="fixed inset-0 z-[60] flex items-center justify-center bg-ink-900/60 p-4" onClick={onClose}>
-      <div className="w-full max-w-lg bg-stone-50 p-8" onClick={(event) => event.stopPropagation()}>
+    <div
+      className="fixed inset-0 z-[60] flex items-center justify-center bg-ink-900/60 p-4 animate-fade-in backdrop-blur-sm"
+      onClick={onClose}
+    >
+      <div
+        className="w-full max-w-lg animate-fade-up bg-stone-50 p-8 opacity-0 [animation-duration:0.4s]"
+        onClick={(event) => event.stopPropagation()}
+      >
         <div className="flex items-start justify-between">
           <div>
             <h2 className="font-display text-2xl text-ink-900">{reservation.guest.fullName}</h2>
@@ -19,8 +25,14 @@ function ReservationDetailModal({ reservation, onClose, onUpdateStatus }) {
               Solicitada el {formatDateTime(reservation.createdAt)}
             </p>
           </div>
-          <button type="button" onClick={onClose} aria-label="Cerrar" className="text-ink-500 hover:text-ember-500">
-            <X size={24} />
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Cerrar"
+            className="text-ink-500 transition-colors duration-300 hover:text-ember-500"
+            data-cursor-hover
+          >
+            <X size={24} strokeWidth={1.5} />
           </button>
         </div>
 
@@ -67,7 +79,8 @@ function ReservationDetailModal({ reservation, onClose, onUpdateStatus }) {
                 type="button"
                 onClick={() => onUpdateStatus(reservation.id, option.value)}
                 disabled={reservation.status === option.value}
-                className="border border-pine-200 px-3 py-2 text-xs font-semibold uppercase tracking-wider text-pine-700 transition-colors hover:border-pine-400 disabled:opacity-40"
+                className="border border-pine-200 px-3 py-2 text-xs font-semibold uppercase tracking-wider text-pine-700 transition-colors duration-300 hover:border-brass-400 disabled:cursor-not-allowed disabled:opacity-40"
+                data-cursor-hover
               >
                 {option.label}
               </button>
