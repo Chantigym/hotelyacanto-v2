@@ -3,6 +3,7 @@ import { useReservations } from '../../hooks/useReservations'
 import { rooms } from '../../data/rooms'
 import { validateReservationForm } from '../../utils/validators'
 import { nightsBetween } from '../../utils/formatters'
+import { notifyReservationByEmail } from '../../utils/notifyReservation'
 import Button from '../ui/Button'
 
 const initialForm = {
@@ -25,6 +26,7 @@ function ReservationForm() {
   const [form, setForm] = useState(initialForm)
   const [errors, setErrors] = useState({})
   const [submitted, setSubmitted] = useState(false)
+  const [sending, setSending] = useState(false)
 
   useEffect(() => {
     if (preselectedRoomType) {
@@ -38,7 +40,7 @@ function ReservationForm() {
     setSubmitted(false)
   }
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault()
     const validationErrors = validateReservationForm(form)
     setErrors(validationErrors)
@@ -47,7 +49,7 @@ function ReservationForm() {
 
     const room = rooms.find((r) => r.slug === form.roomType)
 
-    addNewReservation({
+    const reservation = addNewReservation({
       checkIn: form.checkIn,
       checkOut: form.checkOut,
       nights: nightsBetween(form.checkIn, form.checkOut),
@@ -64,6 +66,15 @@ function ReservationForm() {
 
     setForm(initialForm)
     setSubmitted(true)
+
+    setSending(true)
+    try {
+      await notifyReservationByEmail(reservation)
+    } catch {
+      // El pedido ya quedo guardado localmente; el envio del email es best-effort.
+    } finally {
+      setSending(false)
+    }
   }
 
   return (
