@@ -18,7 +18,7 @@ function Gallery() {
   return (
     <section id="galeria" className="scroll-mt-24 bg-stone-50 py-24 md:py-32">
       <Container className="flex flex-col gap-16">
-        <SectionHeading kicker="04 — Galería" title="Una mirada al refugio" align="center" />
+        <SectionHeading kicker="Galería" title="Una mirada al refugio" align="center" />
         <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:auto-rows-[14rem]">
           {galleryImages.map((image, index) => (
             <ScrollReveal

@@ -25,7 +25,7 @@ function LocationMap() {
       <Container className="grid gap-16 lg:grid-cols-[1fr_1.2fr] lg:items-center">
         <div className="flex flex-col gap-8">
           <SectionHeading
-            kicker="05 — Ubicación"
+            kicker="Ubicación"
             title="En el corazón del Valle de Calamuchita"
             subtitle="A 125 km de la ciudad de Córdoba, rodeado de sierras, ríos y el aire de pinares que caracteriza a Yacanto."
           />

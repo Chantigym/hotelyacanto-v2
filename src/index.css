@@ -276,7 +276,7 @@
     border: 2px solid var(--color-stone-50);
     border-radius: 50% 50% 50% 0;
     background-color: var(--color-ember-500);
-    transform: rotate(45deg);
+    transform: rotate(-45deg);
     box-shadow: 0 3px 8px rgba(28, 27, 24, 0.35);
   }
   .map-marker-pin::after {
@@ -288,7 +288,7 @@
     height: 5px;
     border-radius: 50%;
     background-color: var(--color-stone-50);
-    transform: translate(-50%, -50%) rotate(45deg);
+    transform: translate(-50%, -50%) rotate(-45deg);
   }
 }
 

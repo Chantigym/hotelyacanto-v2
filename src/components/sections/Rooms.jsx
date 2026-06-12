@@ -9,7 +9,7 @@ function Rooms() {
     <section id="habitaciones" className="scroll-mt-24 bg-stone-100 py-24 md:py-32">
       <Container className="flex flex-col gap-16">
         <SectionHeading
-          kicker="02 — Habitaciones"
+          kicker="Habitaciones"
           title="Espacios pensados para el descanso"
           subtitle="Tres formas de vivir Yacanto, todas con vista a la sierra y el detalle artesanal que distingue al hotel desde 1917."
         />

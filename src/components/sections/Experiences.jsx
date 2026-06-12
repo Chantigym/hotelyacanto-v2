@@ -20,7 +20,7 @@ function Experiences() {
     <section id="experiencias" className="scroll-mt-24 bg-pine-900 py-24 text-stone-50 md:py-32">
       <Container className="flex flex-col gap-16">
         <SectionHeading
-          kicker="03 — Experiencias"
+          kicker="Experiencias"
           title="Días llenos, a tu propio ritmo"
           subtitle="Del green a la pileta, del spa al fuego de la chimenea: experiencias para cada momento de la estadía."
           light
