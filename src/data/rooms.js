@@ -1,0 +1,47 @@
+export const rooms = [
+  {
+    id: 'signature-suite',
+    slug: 'signature-suite',
+    name: 'Signature Suite',
+    size: 60,
+    capacity: 4,
+    beds: '1 cama King + 1 sofá cama Queen',
+    pricePerNight: 399,
+    currency: 'USD',
+    description:
+      'Nuestra suite insignia, con vista panorámica a la cancha de golf y a las Sierras Grandes. Living separado, balcón privado y los detalles de hospitalidad que distinguen a Yacanto desde 1917.',
+    amenities: ['Vista a la sierra y al green', 'Balcón privado', 'Living separado', 'Bata y pantuflas', 'Amenities premium'],
+    image: 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?q=80&w=1600&auto=format&fit=crop',
+    featured: true,
+  },
+  {
+    id: 'deluxe-room',
+    slug: 'deluxe-room',
+    name: 'Deluxe Room',
+    size: 35,
+    capacity: 2,
+    beds: '1 cama King',
+    pricePerNight: 199,
+    currency: 'USD',
+    description:
+      'Habitación luminosa de líneas cálidas y materiales nobles, pensada para una estadía de descanso frente al verde de las sierras.',
+    amenities: ['Vista al jardín', 'Escritorio de trabajo', 'Wifi de alta velocidad'],
+    image: 'https://images.unsplash.com/photo-1571896349842-33c89424de2d?q=80&w=1600&auto=format&fit=crop',
+    featured: false,
+  },
+  {
+    id: 'double-room',
+    slug: 'double-room',
+    name: 'Double Room',
+    size: 25,
+    capacity: 2,
+    beds: '2 camas individuales',
+    pricePerNight: 219,
+    currency: 'USD',
+    description:
+      'Habitación versátil para viajar en compañía, con la calidez de la arquitectura original del hotel y todas las comodidades actuales.',
+    amenities: ['2 camas individuales', 'Wifi de alta velocidad', 'Calefacción a leña'],
+    image: 'https://images.unsplash.com/photo-1590490360182-c33d57733427?q=80&w=1600&auto=format&fit=crop',
+    featured: false,
+  },
+]

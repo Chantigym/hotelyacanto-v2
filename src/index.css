@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Cormorant+Garamond:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap");
+
+@theme {
+  /* Pine — verde profundo de las Sierras, color ancla de marca */
+  --color-pine-50: #f2f5f0;
+  --color-pine-100: #dee6da;
+  --color-pine-200: #bccdb5;
+  --color-pine-300: #94ad8a;
+  --color-pine-400: #6f8c63;
+  --color-pine-500: #4f6e44;
+  --color-pine-600: #3d5734;
+  --color-pine-700: #324528;
+  --color-pine-800: #293822;
+  --color-pine-900: #1f2b1a;
+
+  /* Stone — crema cálido, fondo principal */
+  --color-stone-50: #fbf8f3;
+  --color-stone-100: #f5efe4;
+  --color-stone-200: #ebe1d0;
+  --color-stone-300: #dccdb3;
+  --color-stone-400: #c4ae8c;
+  --color-stone-500: #a8916f;
+
+  /* Brass — dorado envejecido, detalles y líneas */
+  --color-brass-50: #fbf6ea;
+  --color-brass-100: #f3e7c8;
+  --color-brass-300: #ddc080;
+  --color-brass-400: #c9a44c;
+  --color-brass-500: #b08d3d;
+  --color-brass-600: #8f7230;
+
+  /* Ember — terracota cálida, acento de CTA */
+  --color-ember-50: #fbeee6;
+  --color-ember-100: #f4d6c6;
+  --color-ember-400: #c1714a;
+  --color-ember-500: #a85b39;
+  --color-ember-600: #8a4830;
+
+  /* Ink — neutros para texto */
+  --color-ink-900: #1c1b18;
+  --color-ink-700: #3a3833;
+  --color-ink-500: #6b6862;
+  --color-ink-300: #a6a299;
+
+  --font-display: "Fraunces", serif;
+  --font-serif: "Cormorant Garamond", serif;
+  --font-sans: "Manrope", sans-serif;
+
+  --animate-fade-up: fade-up 0.8s ease-out forwards;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(28px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-stone-50);
+    color: var(--color-ink-900);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background-color: var(--color-brass-300);
+    color: var(--color-ink-900);
+  }
+}
+
+@layer utilities {
+  /* Textura de papel muy sutil para fondos boutique */
+  .bg-grain {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E");
+  }
+
+  .reveal {
+    opacity: 0;
+  }
+
+  .reveal-visible {
+    animation: var(--animate-fade-up);
+  }
+}
